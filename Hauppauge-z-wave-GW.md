@@ -54,32 +54,32 @@ Par exemple, sur un Raspberry Pi2, l'emplacement des broches est le suivant :
 ![Raspberry PINs](https://raspberry-projects.com/pi/wp-content/uploads/2015/03/rpi2_model_b_plus_io_pinouts.jpg)
                            
 # Raspberry
-```mermaid
-graph LR
-A[Raspberry] -- RX --> B((Dupont wire))
-A --> C(Round Rect)
-B -- TX --> D{z-wave gateway}
-C --> D
-```
-# Markdown extensions
 
-StackEdit extends the standard Markdown syntax by adding extra **Markdown extensions**, providing you with some nice features.
+# Phase 4 : création de l'image perso
+Depuis le Rapsberry, taper les commandes suivantes, en remplaçant les valeurs par celles désirées (ligne 2 pour le mot de passe et dernière ligne pour l'IP):
 
-> **ProTip:** You can disable any **Markdown extension** in the **File properties** dialog.
-
+    cat << 'EOF' > ~/philio-custom/zipato/run.sh
+    echo -e "Z-wave27\nZ-wave27" | passwd root >/dev/null 2>&1
+    stty -F /dev/ttyS0 115200 raw -echo 2>/dev/null
+    echo -ne "\xA5\x03\x10\x02\xEE" > /dev/ttyS0
+    echo -ne "\xA5\x03\x11\x02\xEF" > /dev/ttyS0
+    killall socat 2>/dev/null
+    /usr/bin/socat TCP-LISTEN:3333,fork,reuseaddr FILE:/dev/ttyACM0,b115200,raw,echo=0 &
+    
+    exit 0
+    EOF
+    chmod +x ~/philio-custom/zipato/run.sh
+    genromfs -f ~/custom-zwave.bin -d ~/philio-custom
+    scp -O -oKexAlgorithms=+diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa ~/custom-zwave.bin root@192.168.2.126:/mnt/nand/dist/
 
 ## SmartyPants
 
 SmartyPants converts ASCII punctuation characters into "smart" typographic punctuation HTML entities. For example:
-
 |                |ASCII                          |HTML                         |
 |----------------|-------------------------------|-----------------------------|
 |Single backticks|`'Isn't this fun?'`            |'Isn't this fun?'            |
 |Quotes          |`"Isn't this fun?"`            |"Isn't this fun?"            |
 |Dashes          |`-- is en-dash, --- is em-dash`|-- is en-dash, --- is em-dash|
-
-
-
 
 ## UML diagrams
 
