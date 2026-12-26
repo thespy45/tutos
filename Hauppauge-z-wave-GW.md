@@ -4,25 +4,55 @@ Voici un tuto pour reprendre la main sur la passerelle Z-wave Philio Technology 
 ![PSC03](https://skomplekt.com/files/uploads/product_1647137/main_img_p1573279_popup.jpg)
 [PSC03 Gateway User ManualV1.1_20180613.pdf](https://products.z-wavealliance.org/wp-content/uploads/products/51664/PSC03%20Gateway%20User%20ManualV1.1_20180613.pdf)
 Selon version :
-• Wireless 500 series Z-Wave module inside
-• Z-Wave S0/S2 Security
-• Higher output power ( +5dBm output power as compared to -2.5dBm 300 series Z Wave module) to enhance more than 50% the communication range • Built in 110dB Siren 
-• Wi-Fi + Ethernet port (WAN)
-• 2 internal and 1 external USB port for optional USB device expand
-• Built-in Z-Wave 5th GEN chip
-• Built-in MediaTek – MT7620 chip
-• DDR2 128MB, SPI Flash 16MB
-• Remote firmware upgrade
-• Invisible Antenna design, Invisible wiring
-• Side LED for side background light
-• Front LED for icon background light
-• Optional rechargeable backup battery last for over 24hour when main power is off
+ - Wireless 500 series Z-Wave module inside
+ - Z-Wave S0/S2 Security
+ - Higher output power ( +5dBm output power as compared to -2.5dBm 300
+   series Z Wave module) to enhance more than 50% the communication
+   range
+ - Built in 110dB Siren
+ - Wi-Fi + Ethernet port (WAN)
+ - 2 internal and 1 external USB port for optional USB device expand
+ - Built-in Z-Wave 5th GEN chip
+ - Built-in MediaTek – MT7620 chip
+ - DDR2   128MB, SPI Flash 16MB
+ - Remote firmware upgrade
+ - Invisible Antenna design, invisible wiring
+ - Side LED for side background light
+ - Front LED for icon background light
+ - Optional rechargeable backup battery last for over 24hour when main power is off
+## Boutons :
+![Boutons au dos](https://github.com/thespy45/tutos/blob/980ebefcb2ba59f24331cf5d4fea8c2ab675c99c6f78d8de3395904075e0f4c7/images/z-wave-GW-01.png)
 # Prérequis
- - Passerelle Hauppauge avec son alimentation USB/fiche ronde 1A 5V
-- 1 câble réseau RJ45
- - 1 câble Dupont - 3 fils
- - 1 Raspberry
+ - [ ] Passerelle Hauppauge mySmartHome avec son alimentation USB/fiche ronde 1A 5V
+ - [ ] 1 câble réseau RJ45
+ - [ ] 1 câble Dupont - 3 fils
+ - [ ] 1 Raspberry
+ - [ ] 1 petit tournevis plat ou un levier de type iFixit
+ ![iFixittool](https://cdn.shopify.com/s/files/1/0092/8133/9443/files/dPx63wucK43PlWnH.jpg?v=1728585528&width=100)
 
+# Phase 1 : préparation
+
+ 1. Prendre la passerelle en main, la retourner puis faire coulisser le support vers le bas pour le retirer.
+ 2. Ouvrir le boitier à l'aide de l'outil de sorte que le circuit imprimé soit accessible
+ 3. Repérer les PIN **GND**, **TX** et **RX**
+ 4. Il faut utiliser un **cable Dupont** pour brancher des fils sur les 3 PIN
+ 5. Cette fois, c'est sur le Raspberry qu'il faut jouer, en utilisant le cablage suivant.
+```mermaid
+graph LR
+A[Raspberry] --> AB((TX))
+A --> AC((RX))
+A --> AG((GND))
+AB --> DB[RX]
+AC --> DC[TX]
+AG --> DG[GND]
+DB --> D{z-wave gateway}
+DC --> D
+DG --> D
+```
+>**Astuce**:  pour trouver les bons PIN sur le Raspberry, RDV sur ce site : [RPi IO Pins – Raspberry Pi Projects](https://raspberry-projects.com/pi/pi-hardware/raspberry-pi-2-model-b/rpi2-model-b-io-pins)
+Par exemple, sur un Raspberry Pi2, l'emplacement des broches est le suivant :
+![Raspberry PINs](https://raspberry-projects.com/pi/wp-content/uploads/2015/03/rpi2_model_b_plus_io_pinouts.jpg)
+                           
 # Raspberry
 ```mermaid
 graph LR
@@ -65,14 +95,4 @@ Note right of John: Bob thinks a long<br/>long time, so long<br/>that the text d
 
 Bob-->Alice: Checking with John...
 Alice->John: Yes... John, how are you?
-```
-
-And this will produce a flow chart:
-
-```mermaid
-graph LR
-A[Square Rect] -- Link text --> B((Circle))
-A --> C(Round Rect)
-B --> D{Rhombus}
-C --> D
 ```
